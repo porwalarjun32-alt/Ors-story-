@@ -17,8 +17,8 @@ export const S11: React.FC = () => {
   const xAt = 104;
   return (
     <Shaker ats={[xAt]} amp={22}>
-      <Bg id="A2" from={1.0} to={1.07} />
-      <Cam to={1.06}>
+      <Bg id="A2" from={1.0} to={1.08} px={16} />
+      <Cam to={1.08} pan={16}>
       <div style={{position: 'absolute', left: 60, top: SHELF, width: 960, height: 36, borderRadius: 6, background: 'linear-gradient(180deg,#B07A45,#6F4521)', boxShadow: '0 22px 30px rgba(0,0,0,0.5)', opacity: iv(f, [8, 18], [0, 1])}} />
       <Breathe>
       {items.map((it) => {
@@ -53,8 +53,8 @@ export const S12: React.FC = () => {
   const sh = Math.sin(f * 0.9) * 6;
   return (
     <Shaker ats={[62]} amp={14}>
-      <Bg id="A4" from={1.0} to={1.08} />
-      <Cam to={1.06}>
+      <Bg id="A4" from={1.0} to={1.08} px={-16} />
+      <Cam to={1.08} pan={-14}>
       <Cut id="C4" w={800} style={{left: 140, top: 600, transformOrigin: '90% 10%', transform: `rotate(${sh}deg)`, opacity: iv(f, [0, 8], [0, 1])}} />
       <Balance at={30} style={{left: 160, top: 1250}} />
       <Stamp text="DANGER" at={62} rot={-7} size={120} style={{left: 330, top: 1010, mixBlendMode: 'normal', background: 'rgba(255,238,230,0.94)', filter: 'drop-shadow(0 0 22px rgba(255,40,60,0.7))'}} />
@@ -73,8 +73,8 @@ export const S13: React.FC = () => {
   const pulse = 1 + 0.06 * Math.sin(f * 0.4);
   return (
     <>
-      <Bg id="A3" from={1.0} to={1.07} />
-      <Cam to={1.06}>
+      <Bg id="A3" from={1.0} to={1.08} px={14} />
+      <Cam to={1.08} pan={14}>
       <div style={{opacity: 1 - out, transform: `translateX(${-out * 700}px)`}}>
         <Breathe><Cut id="C3" w={860} style={{left: 110, top: 620, opacity: iv(f, [0, 8], [0, 1])}} /></Breathe>
         <Tick at={40} size={230} style={{left: 790, top: 1230}} />
@@ -114,14 +114,14 @@ export const S14: React.FC = () => {
   const outAt = 50;
   const push = iv(f, [outAt, outAt + 24], [0, 1300], Easing.in(Easing.cubic));
   const docLeft = 225 + docIn + push;
-  const handLeft = f < outAt ? iv(f, [22, outAt], [-1700, 225 - 1250 + 40], ease) : 225 - 1250 + 40 + push;
+  const handLeft = f < outAt ? iv(f, [22, outAt], [-1300, 225 - 1250 + 40], ease) : 225 - 1250 + 40 + push;
   const glow = 0.6 + 0.4 * Math.sin(f * 0.3);
   return (
     <Shaker ats={[88]} amp={20}>
-      <Bg id="A1" from={1.0} to={1.08} />
-      <Cam to={1.06}>
+      <Bg id="A1" from={1.0} to={1.08} px={-16} />
+      <Cam to={1.08} pan={-16}>
       <Cut id="C18" h={820} style={{left: docLeft, top: 640, transform: `rotate(${push * 0.01}deg)`}} />
-      {f >= 22 && f < outAt + 34 ? <Cut id="C6" w={1250} style={{left: handLeft, top: 880}} /> : null}
+      {f >= 22 && f < outAt + 34 ? <Cut id="C6L" w={2493} style={{left: handLeft - 1243, top: 880}} /> : null}
       <Stamp
         text="NO PATENT"
         sub="FREE FOR ALL"
@@ -143,7 +143,6 @@ export const S15: React.FC = () => {
   const rise = iv(f, [8, 40], [1000, 0], ease);
   const glow = 0.7 + 0.2 * Math.sin(f * 0.12);
   const bub = pop(f, 64, 9, 150);
-  const badge = pop(f, 80, 10, 150);
   return (
     <>
       <Bg id="B9" from={1.0} to={1.16} px={-20} />
@@ -158,12 +157,6 @@ export const S15: React.FC = () => {
           <span style={{color: '#D3202C'}}>ORS?</span>
         </div>
         <div style={{position: 'absolute', right: 40, bottom: -44, width: 0, height: 0, borderLeft: '30px solid transparent', borderRight: '30px solid transparent', borderTop: '58px solid #fff', filter: 'drop-shadow(0 10px 8px rgba(0,0,0,0.3))'}} />
-      </div>
-      <div style={{position: 'absolute', left: 60, top: 1410, transform: `scale(${0.3 + 0.7 * badge}) rotate(-5deg)`, transformOrigin: 'left center', opacity: iv(f, [80, 86], [0, 1])}}>
-        <div style={{background: 'linear-gradient(180deg,#E5172A,#A50F1D)', border: '6px solid #fff', borderRadius: 22, padding: '12px 36px 16px', boxShadow: '0 20px 34px rgba(0,0,0,0.5)', textAlign: 'center'}}>
-          <div style={{fontFamily: ANTON, fontSize: 70, letterSpacing: 4, color: '#fff'}}>@UntoldNazara</div>
-          <div style={{fontFamily: ANTON, fontSize: 34, letterSpacing: 8, color: '#FFE9A8'}}>FOLLOW FOR MORE</div>
-        </div>
       </div>
       <Caption
         beats={[

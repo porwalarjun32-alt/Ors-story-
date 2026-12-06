@@ -4,18 +4,25 @@ import {ANTON, Bg, Breathe, Cam, Cut, Shaker, TopShade, bob, clamp, ease, iv, po
 import {Caption} from '../components/Caption';
 import {BigX, Drop, FlipCounter, HandLabel, PaperCard, Stamp} from '../components/widgets';
 
-/* 0:31.9 – 0:43.6  Dr. Mahalanabis's choice */
+/* 0:31.9 – 0:43.6  Dr. Mahalanabis's choice — big realistic pose pair, then shrinks into the card scene */
 export const S06: React.FC = () => {
   const {f} = useScene();
-  const doc = iv(f, [4, 30], [900, 0], ease);
+  const OFF = 230; // keeps his head below the caption
+  const dissolve = iv(f, [46, 88], [0, 1], Easing.inOut(Easing.quad));
+  const shrink = iv(f, [112, 150], [0, 1], Easing.inOut(Easing.cubic));
+  const push = 1 + 0.06 * interpolate(f, [0, 112], [0, 1], clamp);
+  const sc = (1 - 0.58 * shrink) * (shrink > 0 ? 1 : push);
+  const ty = OFF * (1 - shrink);
+  const enter = iv(f, [0, 8], [0, 1]);
   const docFade = iv(f, [232, 248], [1, 0]);
-  const cardL = iv(f, [36, 62], [-640, 0], ease);
-  const cardR = iv(f, [48, 74], [700, 0], ease);
-  const strike = iv(f, [100, 118], [0, 1]);
-  const stampAt = 150;
+  const sway = Math.sin(f / 18) * 3;
+  const cardL = iv(f, [100, 126], [-640, 0], ease);
+  const cardR = iv(f, [112, 138], [700, 0], ease);
+  const strike = iv(f, [140, 158], [0, 1]);
+  const stampAt = 160;
   const outAt = 214;
-  const push = iv(f, [outAt, outAt + 22], [0, 1100], Easing.in(Easing.cubic));
-  const handLeft = f < outAt ? iv(f, [186, outAt], [-1500, -430], ease) : -430 + push;
+  const pushOut = iv(f, [outAt, outAt + 22], [0, 1100], Easing.in(Easing.cubic));
+  const handLeft = f < outAt ? iv(f, [186, outAt], [-1500, -430], ease) : -430 + pushOut;
   const glow = iv(f, [outAt + 22, outAt + 40], [0, 1]);
   const objs = [
     {id: 'C7', w: 215, left: 100, at: 252},
@@ -24,8 +31,11 @@ export const S06: React.FC = () => {
   ];
   return (
     <Shaker ats={[stampAt]} amp={20}>
-      <Bg id="A1" from={1.0} to={1.07} />
-      <Cut id="C20" h={820} style={{left: 363, bottom: -doc - 10, opacity: docFade}} />
+      <Bg id="A1" from={1.0} to={1.08} px={16} />
+      <div style={{position: 'absolute', left: 0, top: -15, width: 1080, height: 1935, transformOrigin: '50% 100%', transform: `translateY(${ty + sway}px) scale(${sc})`, opacity: enter * docFade, filter: 'drop-shadow(0 22px 28px rgba(0,0,0,0.35))'}}>
+        <Cut id="PB2" w={1080} shadow={false} style={{left: 0, top: 0}} />
+        <Cut id="PB1" w={1080} shadow={false} style={{left: 0, top: 0, opacity: 1 - dissolve}} />
+      </div>
       {/* left card: do nothing */}
       <PaperCard rot={-3} style={{left: 50 + cardL, top: 640, width: 470, height: 400, opacity: 1 - 0.55 * strike}}>
         <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: ANTON, fontSize: 96, lineHeight: 1.02, color: '#1E2A5A', letterSpacing: 2}}>
@@ -46,7 +56,7 @@ export const S06: React.FC = () => {
         </div>
       </PaperCard>
       <Stamp text="SECOND CLASS" at={stampAt} rot={-9} size={46} out={outAt} style={{left: 640, top: 985}} />
-      {f >= 186 && f < outAt + 36 ? <Cut id="C6" w={1100} style={{left: handLeft, top: 945}} /> : null}
+      {f >= 186 && f < outAt + 36 ? <Cut id="C6L" w={2194} style={{left: handLeft - 1094, top: 945}} /> : null}
       {objs.map((o) => {
         const s = pop(f, o.at, 10, 170);
         return f >= o.at ? <Cut key={o.id} id={o.id} w={o.w} style={{left: o.left, top: 1180 + (1 - s) * 400 + bob(f, 5, 0.07, o.at), opacity: iv(f, [o.at, o.at + 4], [0, 1])}} /> : null;
@@ -100,7 +110,7 @@ export const S07: React.FC = () => {
     <>
       <Bg id="B6" from={1.0} to={1.12} dur={112} />
       <div style={{opacity: swap}}>
-        <Bg id="B7" from={1.0} to={1.06} />
+        <Bg id="B7" from={1.0} to={1.08} />
       </div>
       <TopShade strength={0.6} />
       {gates.map((gx, i) => {
@@ -171,20 +181,18 @@ export const S08: React.FC = () => {
 /* 1:04.8 – 1:15.4  Oral saline in the camp */
 export const S09: React.FC = () => {
   const {f} = useScene();
-  const hands = iv(f, [14, 44], [700, 0], ease);
-  const child = iv(f, [4, 30], [500, 0], ease);
+  const rise = iv(f, [4, 30], [0, 1], ease);
+  const dissolve = iv(f, [100, 146], [0, 1], Easing.inOut(Easing.quad));
   return (
     <>
       <Bg id="B2" from={1.0} to={1.12} filter="blur(7px) brightness(0.55) saturate(0.9)" />
       <TopShade strength={0.6} />
-      <Cam to={1.06}>
-        <Breathe phase={0}>
-          <Cut id="C21" w={860} outline style={{left: 150, top: 760 + child, WebkitMaskImage: 'linear-gradient(180deg, #000 0%, #000 72%, transparent 93%)', maskImage: 'linear-gradient(180deg, #000 0%, #000 72%, transparent 93%)'}} />
-        </Breathe>
-        <Breathe phase={1.6} amp={5}>
-          <Cut id="C5" w={1000} style={{left: 40, bottom: 70 - hands, WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 26%)', maskImage: 'linear-gradient(180deg, transparent 0%, #000 26%)'}} />
-        </Breathe>
-        <HandLabel text={'"ORAL SALINE"'} at={204} size={100} rot={-4} top={560} />
+      <Cam to={1.08} pan={-16}>
+        <div style={{position: 'absolute', left: 0, top: -15 + (1 - rise) * 700, width: 1080, height: 1935, opacity: rise, transform: `translateY(${Math.sin(f / 18) * 4}px)`, filter: 'drop-shadow(0 22px 28px rgba(0,0,0,0.4))'}}>
+          <Cut id="PC2" w={1080} shadow={false} style={{left: 0, top: 0}} />
+          <Cut id="PC1" w={1080} shadow={false} style={{left: 0, top: 0, opacity: 1 - dissolve}} />
+        </div>
+        <HandLabel text={'"ORAL SALINE"'} at={204} size={60} rot={-4} top={530} dx={250} />
       </Cam>
       <Caption
         beats={[
@@ -208,9 +216,9 @@ export const S10: React.FC = () => {
   const pulse = done ? 1 + 0.05 * Math.sin((f - 240) * 0.35) : 1;
   return (
     <>
-      <Bg id="A2" from={1.0} to={1.06} />
+      <Bg id="A2" from={1.0} to={1.08} px={-16} />
       <div style={{position: 'absolute', inset: 0, clipPath: `polygon(0 ${100 - 52 * tealP}%, 100% ${100 - 62 * tealP}%, 100% 100%, 0 100%)`}}>
-        <Bg id="A3" from={1.0} to={1.06} />
+        <Bg id="A3" from={1.0} to={1.08} />
       </div>
       <div style={{position: 'absolute', left: 0, top: 600, width: 1080, display: 'flex', justifyContent: 'center'}}>
         <FlipCounter value={3703} from={14} to={110} start={0} digitW={112} digitH={156} style={{position: 'relative'}} />

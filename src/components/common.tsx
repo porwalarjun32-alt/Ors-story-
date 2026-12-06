@@ -54,7 +54,7 @@ export const Bg: React.FC<{
   filter?: string;
   opacity?: number;
   style?: React.CSSProperties;
-}> = ({id, from = 1, to = 1.07, px = 0, py = 0, dur, filter, opacity = 1, style}) => {
+}> = ({id, from = 1, to = 1.08, px = 0, py = 0, dur, filter, opacity = 1, style}) => {
   const f = useCurrentFrame();
   const sc = useContext(SceneCtx);
   const d = dur ?? sc.dur;
@@ -146,10 +146,11 @@ export const Shaker: React.FC<{ats: number[]; amp?: number; children: React.Reac
 export const bob = (f: number, amp = 8, speed = 0.06, phase = 0) => Math.sin(f * speed + phase) * amp;
 
 /** Continuous gentle camera push-in over the whole scene (foreground group). */
-export const Cam: React.FC<{to?: number; children: React.ReactNode}> = ({to = 1.06, children}) => {
+export const Cam: React.FC<{to?: number; pan?: number; children: React.ReactNode}> = ({to = 1.08, pan = 0, children}) => {
   const {f, dur} = useScene();
   const s = interpolate(f, [0, dur], [1, to], clamp);
-  return <div style={{position: 'absolute', inset: 0, transform: `scale(${s})`, transformOrigin: '50% 62%'}}>{children}</div>;
+  const x = interpolate(f, [0, dur], [-pan, pan], clamp);
+  return <div style={{position: 'absolute', inset: 0, transform: `translateX(${x}px) scale(${s})`, transformOrigin: '50% 62%'}}>{children}</div>;
 };
 
 /** Subtle floating / breathing motion so cutouts never sit frozen. */

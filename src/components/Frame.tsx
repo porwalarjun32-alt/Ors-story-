@@ -10,7 +10,7 @@ const FOLD_X = 0.63; // 63% of width
 export const Frame: React.FC = () => {
   const f = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
-  const wm = interpolate(f, [20, 50], [0, 0.55], clamp) * interpolate(f, [3440, 3450], [1, 0], clamp);
+  const wm = interpolate(f, [20, 50], [0, 0.35], clamp);
   const fadeOut = interpolate(f, [durationInFrames - 20, durationInFrames - 1], [0, 1], clamp);
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
@@ -72,18 +72,19 @@ export const Frame: React.FC = () => {
           background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)',
         }}
       />
-      {/* watermark (top-right, hidden during the final badge: 1:55 onwards) */}
+      {/* watermark: subtle, centred, lower third, no box */}
       <div
         style={{
           position: 'absolute',
-          top: 46,
-          right: 44,
+          top: 1590,
+          width: '100%',
+          textAlign: 'center',
           fontFamily: ANTON,
-          fontSize: 32,
-          letterSpacing: 3,
+          fontSize: 42,
+          letterSpacing: 4,
           color: '#fff',
           opacity: wm,
-          textShadow: '0 2px 6px rgba(0,0,0,0.7)',
+          textShadow: '0 2px 8px rgba(0,0,0,0.6)',
         }}
       >
         @UntoldNazara

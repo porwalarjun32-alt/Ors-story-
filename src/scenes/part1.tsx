@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, Img, interpolate, staticFile} from 'remotion';
-import {Bg, Cut, Shaker, TopShade, bob, clamp, ease, iv, pop, useScene, ANTON, HAND} from '../components/common';
+import {Bg, Cam, Cut, Shaker, TopShade, bob, clamp, ease, iv, pop, useScene, ANTON, HAND} from '../components/common';
 import {Caption} from '../components/Caption';
 import {Clock, FlipCounter, PaperCard, Person, Stamp} from '../components/widgets';
 
@@ -60,7 +60,7 @@ export const S02: React.FC = () => {
   const ringO = interpolate((f - 20) % 46, [0, 46], [0.6, 0]);
   return (
     <>
-      <Bg id="A1" from={1.0} to={1.08} />
+      <Bg id="A1" from={1.0} to={1.08} px={-18} />
       <PaperCard
         rot={-2}
         style={{left: 70, top: 980, width: 940, height: 640, opacity: iv(f, [0, 12], [0, 1])}}
@@ -161,46 +161,67 @@ export const S03: React.FC = () => {
   );
 };
 
-/* 0:16.4 – 0:23.6  Rapid dehydration & shock */
+/* 0:16.4 – 0:23.6  Rapid dehydration & shock — real body -> cyan scan-line -> X-ray with draining water */
 export const S04: React.FC = () => {
   const {f} = useScene();
-  const level = iv(f, [20, 160], [1, 0.07], Easing.inOut(Easing.quad));
+  const OFF = 340; // push the figure down so the caption never covers the face
+  const H = 1935;
+  const scanY = iv(f, [22, 150], [300, 1930], Easing.inOut(Easing.cubic));
+  const scanning = f >= 22;
+  const level = iv(f, [70, 190], [1, 0.07], Easing.inOut(Easing.quad));
+  const waterTop = 1650 - level * 950;
+  const scanO = interpolate(f, [150, 162], [1, 0], clamp);
   const shock = f > 165;
   const pulse = shock ? 0.5 + 0.5 * Math.sin((f - 165) * 0.55) : 0;
   const txtS = pop(f, 166, 8, 200);
-  const TW = 600;
-  const TH = Math.round((TW * 712) / 400);
+  const enter = iv(f, [0, 10], [0, 1]);
+  const mask = `url(${staticFile('img/PA2.png')})`;
   return (
     <>
-      <Bg id="A4" from={1.0} to={1.06} />
+      <Bg id="A4" from={1.0} to={1.08} px={14} />
       <div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 50% 55%, rgba(255,30,50,${0.22 * pulse}) 0%, rgba(255,30,50,0) 65%)`}} />
-      <div style={{position: 'absolute', left: 240, top: 560, width: TW, height: TH, opacity: iv(f, [0, 12], [0, 1])}}>
-        <Cut id="C17" w={TW} style={{left: 0, top: 0, filter: 'drop-shadow(0 0 26px rgba(120,210,255,0.55))'}} shadow={false} />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            WebkitMaskImage: `url(${staticFile('img/C17.png')})`,
-            maskImage: `url(${staticFile('img/C17.png')})`,
-            WebkitMaskSize: '100% 100%',
-            maskSize: '100% 100%',
-          }}
-        >
-          <div
-            style={{
-              position: 'absolute',
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: `${level * 100}%`,
-              background: 'linear-gradient(180deg, rgba(110,200,255,0.95), rgba(20,100,230,0.92))',
-              boxShadow: '0 -6px 14px rgba(190,235,255,0.8)',
-            }}
-          />
+      <Cam to={1.08} pan={-12}>
+        <div style={{position: 'absolute', left: 0, top: -15 + OFF, width: 1080, height: H, opacity: enter, filter: 'drop-shadow(0 22px 28px rgba(0,0,0,0.4))'}}>
+          <Cut id="PA1" w={1080} shadow={false} style={{left: 0, top: 0}} />
+          {scanning ? (
+            <div style={{position: 'absolute', inset: 0, clipPath: `inset(0px 0px ${Math.max(0, H - scanY)}px 0px)`}}>
+              <Cut id="PA2" w={1080} shadow={false} style={{left: 0, top: 0}} />
+              <div style={{position: 'absolute', left: 0, top: waterTop, width: 1080, height: Math.max(0, 1700 - waterTop), overflow: 'hidden', borderTop: '4px solid rgba(200,245,255,0.95)'}}>
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: 0,
+                    top: -waterTop - 4,
+                    width: 1080,
+                    height: H,
+                    WebkitMaskImage: mask,
+                    maskImage: mask,
+                    WebkitMaskSize: '1080px 1935px',
+                    maskSize: '1080px 1935px',
+                    background: 'linear-gradient(180deg, rgba(120,215,255,0.75), rgba(20,110,235,0.75))',
+                  }}
+                />
+              </div>
+            </div>
+          ) : null}
+          {scanning ? (
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: scanY - 4,
+                width: 1080,
+                height: 8,
+                opacity: scanO,
+                background: 'linear-gradient(90deg, rgba(92,225,230,0) 0%, #8CF6FF 18%, #FFFFFF 50%, #8CF6FF 82%, rgba(92,225,230,0) 100%)',
+                boxShadow: '0 0 34px 12px rgba(92,225,230,0.85), 0 -70px 90px 10px rgba(92,225,230,0.28)',
+              }}
+            />
+          ) : null}
         </div>
-      </div>
-      <Clock size={220} speed={16} style={{left: 820, top: 1440, opacity: iv(f, [14, 26], [0, 1])}} />
-      <div style={{position: 'absolute', left: 785, top: 1670, width: 290, textAlign: 'center', fontFamily: ANTON, fontSize: 64, letterSpacing: 6, color: '#fff', textShadow: '0 4px 10px rgba(0,0,0,0.6)', opacity: iv(f, [20, 30], [0, 1])}}>
+      </Cam>
+      <Clock size={210} speed={16} style={{left: 810, top: 520, opacity: iv(f, [14, 26], [0, 1])}} />
+      <div style={{position: 'absolute', left: 790, top: 742, width: 250, textAlign: 'center', fontFamily: ANTON, fontSize: 58, letterSpacing: 6, color: '#fff', textShadow: '0 4px 10px rgba(0,0,0,0.6)', opacity: iv(f, [20, 30], [0, 1])}}>
         HOURS
       </div>
       {shock ? (
@@ -208,7 +229,7 @@ export const S04: React.FC = () => {
           style={{
             position: 'absolute',
             left: 50,
-            top: 1520,
+            top: 1500,
             fontFamily: ANTON,
             fontSize: 170,
             letterSpacing: 6,
@@ -255,7 +276,7 @@ export const S05: React.FC = () => {
         </>
       ) : (
         <>
-          <Bg id="A4" from={1.0} to={1.06} dur={190} />
+          <Bg id="A4" from={1.0} to={1.08} dur={190} />
           {people.map((_, i) => {
             const bad = i >= 7;
             const p = pop(f, split + 8 + i * 3, 11, 150);
