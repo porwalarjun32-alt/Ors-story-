@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, interpolate} from 'remotion';
-import {ANTON, Bg, Cut, Shaker, TopShade, bob, clamp, ease, iv, pop, useScene} from '../components/common';
+import {ANTON, Bg, Breathe, Cam, Cut, Shaker, TopShade, bob, clamp, ease, iv, pop, useScene} from '../components/common';
 import {Caption} from '../components/Caption';
 import {BigX, Drop, FlipCounter, HandLabel, PaperCard, Stamp} from '../components/widgets';
 
@@ -15,7 +15,7 @@ export const S06: React.FC = () => {
   const stampAt = 150;
   const outAt = 214;
   const push = iv(f, [outAt, outAt + 22], [0, 1100], Easing.in(Easing.cubic));
-  const handLeft = f < outAt ? iv(f, [196, outAt], [-900, -315], ease) : -315 + push;
+  const handLeft = f < outAt ? iv(f, [186, outAt], [-1500, -430], ease) : -430 + push;
   const glow = iv(f, [outAt + 22, outAt + 40], [0, 1]);
   const objs = [
     {id: 'C7', w: 215, left: 100, at: 252},
@@ -39,14 +39,14 @@ export const S06: React.FC = () => {
       </PaperCard>
       {/* right card: water + salt + sugar */}
       <PaperCard rot={3} style={{left: 560 + cardR, top: 640, width: 470, height: 400, boxShadow: `0 26px 44px rgba(0,0,0,0.5), 0 0 ${60 * glow}px ${10 * glow}px rgba(60,255,150,${0.85 * glow})`}}>
-        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: ANTON, fontSize: 82, lineHeight: 1.05, color: '#0F6B45', letterSpacing: 2}}>
+        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: ANTON, fontSize: 82, lineHeight: 1.05, color: '#0F6B45', letterSpacing: 2, paddingBottom: 70}}>
           WATER
           <br />+ SALT
           <br />+ SUGAR
         </div>
       </PaperCard>
-      <Stamp text="SECOND CLASS" at={stampAt} rot={-9} size={64} out={outAt} style={{left: 585, top: 770}} />
-      {f >= 196 && f < outAt + 30 ? <Cut id="C6" w={900} style={{left: handLeft, top: 780}} /> : null}
+      <Stamp text="SECOND CLASS" at={stampAt} rot={-9} size={46} out={outAt} style={{left: 640, top: 985}} />
+      {f >= 186 && f < outAt + 36 ? <Cut id="C6" w={1100} style={{left: handLeft, top: 945}} /> : null}
       {objs.map((o) => {
         const s = pop(f, o.at, 10, 170);
         return f >= o.at ? <Cut key={o.id} id={o.id} w={o.w} style={{left: o.left, top: 1180 + (1 - s) * 400 + bob(f, 5, 0.07, o.at), opacity: iv(f, [o.at, o.at + 4], [0, 1])}} /> : null;
@@ -57,7 +57,14 @@ export const S06: React.FC = () => {
           <div style={{position: 'absolute', left: 595, top: 1230, fontFamily: ANTON, fontSize: 110, color: '#fff', textShadow: '0 4px 10px rgba(0,0,0,0.5)', opacity: iv(f, [272, 278], [0, 1])}}>+</div>
         </>
       ) : null}
-      <Caption l1="DR. MAHALANABIS" l2="THE BOLD CHOICE" color="gold" />
+      <Caption
+        beats={[
+          {at: 0, l1: 'DR. MAHALANABIS', l2: 'THE BOLD CHOICE', color: 'gold'},
+          {at: 78, l1: 'TWO CHOICES', l2: 'ONE DECISION', color: 'coral'},
+          {at: 129, l1: 'DOCTORS CALLED IT', l2: 'SECOND CLASS', color: 'gold'},
+          {at: 246, l1: 'WATER + SALT + SUGAR', l2: 'STRAIGHT BY MOUTH', color: 'mint'},
+        ]}
+      />
     </Shaker>
   );
 };
@@ -106,7 +113,14 @@ export const S07: React.FC = () => {
       {gates.map((gx, i) => (f > 150 + i * 10 ? <BigX key={i} at={150 + i * 10} size={120} style={{left: gx - 60, top: GY - 200}} /> : null))}
       <HandLabel text="SALT GATES BLOCKED!" at={190} size={74} rot={-3} top={1500} />
       <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: flash}} />
-      <Caption l1="PLAIN WATER FAILS" l2="TOXIN BLOCKS SALT" color="coral" />
+      <Caption
+        beats={[
+          {at: 0, l1: 'PLAIN WATER FAILS', l2: 'TOXIN BLOCKS SALT', color: 'coral'},
+          {at: 84, l1: 'SALT CAN\'T ENTER', l2: 'GATES BLOCKED', color: 'coral'},
+          {at: 183, l1: 'NO SALT, NO WATER', l2: 'FLUSHED OUT', color: 'cyan'},
+          {at: 273, l1: 'BUT ONE DOOR', l2: 'STAYS OPEN', color: 'gold'},
+        ]}
+      />
     </>
   );
 };
@@ -163,10 +177,22 @@ export const S09: React.FC = () => {
     <>
       <Bg id="B2" from={1.0} to={1.12} filter="blur(7px) brightness(0.55) saturate(0.9)" />
       <TopShade strength={0.6} />
-      <Cut id="C21" w={860} outline style={{left: 150, top: 760 + child}} />
-      <Cut id="C5" w={1000} style={{left: 40, bottom: 70 - hands + bob(f, 5, 0.07), WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 26%)', maskImage: 'linear-gradient(180deg, transparent 0%, #000 26%)'}} />
-      <HandLabel text={'"ORAL SALINE"'} at={70} size={100} rot={-4} top={560} />
-      <Caption l1="GIVEN BY FAMILY" l2={'"ORAL SALINE"'} color="mint" />
+      <Cam to={1.06}>
+        <Breathe phase={0}>
+          <Cut id="C21" w={860} outline style={{left: 150, top: 760 + child, WebkitMaskImage: 'linear-gradient(180deg, #000 0%, #000 72%, transparent 93%)', maskImage: 'linear-gradient(180deg, #000 0%, #000 72%, transparent 93%)'}} />
+        </Breathe>
+        <Breathe phase={1.6} amp={5}>
+          <Cut id="C5" w={1000} style={{left: 40, bottom: 70 - hands, WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 26%)', maskImage: 'linear-gradient(180deg, transparent 0%, #000 26%)'}} />
+        </Breathe>
+        <HandLabel text={'"ORAL SALINE"'} at={204} size={100} rot={-4} top={560} />
+      </Cam>
+      <Caption
+        beats={[
+          {at: 0, l1: 'SEVERE CASES: IV', l2: 'THE REST: BY MOUTH', color: 'coral'},
+          {at: 78, l1: 'PARENTS TAUGHT', l2: 'TO FEED THEM', color: 'mint'},
+          {at: 204, l1: 'GIVEN BY FAMILY', l2: '"ORAL SALINE"', color: 'mint'},
+        ]}
+      />
     </>
   );
 };
@@ -175,11 +201,11 @@ export const S09: React.FC = () => {
 export const S10: React.FC = () => {
   const {f} = useScene();
   const tealP = iv(f, [18, 60], [0, 1], Easing.inOut(Easing.cubic));
-  const barPct = f < 150 ? 30 : interpolate(f, [150, 232], [30, 3.6], {...clamp, easing: Easing.bezier(0.5, 0, 0.2, 1.15)});
+  const barPct = interpolate(f, [120, 240], [30, 3.6], {...clamp, easing: Easing.inOut(Easing.cubic)});
   const barH = Math.max(18, barPct * 17);
-  const lbl = barPct >= 10 ? `${Math.round(barPct)}%` : `${barPct.toFixed(1)}%`;
-  const done = f > 236;
-  const pulse = done ? 1 + 0.05 * Math.sin((f - 236) * 0.35) : 1;
+  const lbl = `${barPct.toFixed(1)}%`;
+  const done = f >= 240;
+  const pulse = done ? 1 + 0.05 * Math.sin((f - 240) * 0.35) : 1;
   return (
     <>
       <Bg id="A2" from={1.0} to={1.06} />
@@ -191,9 +217,9 @@ export const S10: React.FC = () => {
       </div>
       <div style={{position: 'absolute', left: 0, top: 830, width: 1080, textAlign: 'center', fontFamily: ANTON, fontSize: 72, letterSpacing: 8, color: '#fff', textShadow: '0 4px 12px rgba(0,0,0,0.5)', opacity: iv(f, [60, 72], [0, 1])}}>PATIENTS</div>
       {/* bar */}
-      <div style={{position: 'absolute', left: 350, top: 1700 - barH, width: 380, height: barH, borderRadius: '14px 14px 0 0', background: done ? 'linear-gradient(180deg,#52F0B5,#12A56E)' : 'linear-gradient(180deg,#FF6A73,#B5121F)', boxShadow: '0 20px 30px rgba(0,0,0,0.4)', opacity: iv(f, [120, 134], [0, 1])}} />
-      <div style={{position: 'absolute', left: 350, width: 380, textAlign: 'center', top: 1700 - barH - 150, fontFamily: ANTON, fontSize: 130, color: '#fff', textShadow: '0 6px 14px rgba(0,0,0,0.55)', transform: `scale(${pulse})`, opacity: iv(f, [120, 134], [0, 1])}}>{lbl}</div>
-      <div style={{position: 'absolute', left: 300, width: 480, top: 1716, textAlign: 'center', fontFamily: ANTON, fontSize: 48, letterSpacing: 6, color: '#fff', opacity: iv(f, [120, 134], [0, 1])}}>DEATHS</div>
+      <div style={{position: 'absolute', left: 350, top: 1700 - barH, width: 380, height: barH, borderRadius: '14px 14px 0 0', background: done ? 'linear-gradient(180deg,#52F0B5,#12A56E)' : 'linear-gradient(180deg,#FF6A73,#B5121F)', boxShadow: '0 20px 30px rgba(0,0,0,0.4)', opacity: iv(f, [96, 110], [0, 1])}} />
+      <div style={{position: 'absolute', left: 350, width: 380, textAlign: 'center', top: 1700 - barH - 150, fontFamily: ANTON, fontSize: 130, color: '#fff', textShadow: '0 6px 14px rgba(0,0,0,0.55)', transform: `scale(${pulse})`, opacity: iv(f, [96, 110], [0, 1])}}>{lbl}</div>
+      <div style={{position: 'absolute', left: 300, width: 480, top: 1716, textAlign: 'center', fontFamily: ANTON, fontSize: 48, letterSpacing: 6, color: '#fff', opacity: iv(f, [96, 110], [0, 1])}}>DEATHS</div>
       <Caption l1="DEATH RATE DROPPED" l2="30% → 3.6%" color="cyan" />
     </>
   );

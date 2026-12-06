@@ -144,3 +144,20 @@ export const Shaker: React.FC<{ats: number[]; amp?: number; children: React.Reac
 
 /** Floating idle motion for cutouts */
 export const bob = (f: number, amp = 8, speed = 0.06, phase = 0) => Math.sin(f * speed + phase) * amp;
+
+/** Continuous gentle camera push-in over the whole scene (foreground group). */
+export const Cam: React.FC<{to?: number; children: React.ReactNode}> = ({to = 1.06, children}) => {
+  const {f, dur} = useScene();
+  const s = interpolate(f, [0, dur], [1, to], clamp);
+  return <div style={{position: 'absolute', inset: 0, transform: `scale(${s})`, transformOrigin: '50% 62%'}}>{children}</div>;
+};
+
+/** Subtle floating / breathing motion so cutouts never sit frozen. */
+export const Breathe: React.FC<{phase?: number; amp?: number; children: React.ReactNode}> = ({phase = 0, amp = 4, children}) => {
+  const {f} = useScene();
+  return (
+    <div style={{position: 'absolute', inset: 0, transform: `translateY(${Math.sin(f / 18 + phase) * amp}px) rotate(${Math.sin(f / 27 + phase) * 0.35}deg)`}}>
+      {children}
+    </div>
+  );
+};

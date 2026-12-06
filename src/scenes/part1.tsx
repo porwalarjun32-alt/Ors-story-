@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, Img, interpolate, staticFile} from 'remotion';
-import {Bg, Cut, Shaker, TopShade, bob, clamp, ease, iv, pop, useScene, ANTON} from '../components/common';
+import {Bg, Cut, Shaker, TopShade, bob, clamp, ease, iv, pop, useScene, ANTON, HAND} from '../components/common';
 import {Caption} from '../components/Caption';
 import {Clock, FlipCounter, PaperCard, Person, Stamp} from '../components/widgets';
 
@@ -65,7 +65,11 @@ export const S02: React.FC = () => {
         rot={-2}
         style={{left: 70, top: 980, width: 940, height: 640, opacity: iv(f, [0, 12], [0, 1])}}
       >
-        <div style={{position: 'absolute', left: 0, right: 0, top: 70, height: 2, background: 'rgba(60,90,160,0.35)'}} />
+        {Array.from({length: 9}).map((_, i) => (
+          <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 110 + i * 62, height: 2, background: 'rgba(60,90,160,0.28)'}} />
+        ))}
+        <div style={{position: 'absolute', left: 92, top: 0, bottom: 0, width: 3, background: 'rgba(200,60,60,0.35)'}} />
+        <div style={{position: 'absolute', left: 610, top: 18, fontFamily: HAND, fontSize: 66, color: 'rgba(43,43,107,0.6)', lineHeight: 1}}>ORS sachet</div>
       </PaperCard>
       <div
         style={{

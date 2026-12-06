@@ -27,14 +27,15 @@ const fit = (t: string, max: number, maxW: number) => {
   return Math.floor(Math.min(max, (maxW - t.length * CAP.letterSpacing) / base));
 };
 
-export const Caption: React.FC<{
+const CaptionBase: React.FC<{
   l1: string;
   l2?: string;
   color?: CapColor;
   t1?: number;
   t2?: number;
   top?: number;
-}> = ({l1, l2, color = 'coral', t1 = 4, t2 = 20, top = CAP.top}) => {
+  fadeOutAt?: number;
+}> = ({l1, l2, color = 'coral', t1 = 4, t2 = 20, top = CAP.top, fadeOutAt}) => {
   const {f} = useScene();
   const p = PALETTE[color];
   const s1 = pop(f, t1, 14, 170);
@@ -45,8 +46,9 @@ export const Caption: React.FC<{
   const size2 = l2 ? fit(l2, CAP.l2Max, CAP.maxW) : 0;
   const size1 = Math.min(CAP.l1Size, fit(l1, CAP.l1Size, CAP.maxW));
   const slide = interpolate(f, [t1, t1 + 10], [28, 0], {...clamp, easing: ease});
+  const fo = fadeOutAt === undefined ? 1 : interpolate(f, [fadeOutAt - 4, fadeOutAt], [1, 0], clamp);
   return (
-    <div style={{position: 'absolute', left: CAP.left, top, fontFamily: ANTON, textTransform: 'uppercase', lineHeight: 1.04}}>
+    <div style={{position: 'absolute', left: CAP.left, top, fontFamily: ANTON, textTransform: 'uppercase', lineHeight: 1.04, opacity: fo}}>
       <div
         style={{
           fontSize: size1,
@@ -83,4 +85,25 @@ export const Caption: React.FC<{
       ) : null}
     </div>
   );
+};
+
+export type Beat = {at: number; l1: string; l2?: string; color?: CapColor};
+
+/** Caption with optional `beats`: [{at: <scene-local frame>, l1, l2, color}] switches the 2-line caption every 2.5-3.5 s. */
+export const Caption: React.FC<{
+  l1?: string;
+  l2?: string;
+  color?: CapColor;
+  t1?: number;
+  t2?: number;
+  top?: number;
+  beats?: Beat[];
+}> = ({beats, l1 = '', ...rest}) => {
+  const {f} = useScene();
+  if (!beats || beats.length === 0) return <CaptionBase l1={l1} {...rest} />;
+  let i = 0;
+  for (let k = 0; k < beats.length; k++) if (f >= beats[k].at) i = k;
+  const b = beats[i];
+  const next = beats[i + 1]?.at;
+  return <CaptionBase key={i} l1={b.l1} l2={b.l2} color={b.color ?? rest.color} t1={b.at + 4} t2={b.at + 19} top={rest.top} fadeOutAt={next} />;
 };
