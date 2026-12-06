@@ -1,7 +1,8 @@
 import React, {createContext, useContext} from 'react';
-import {Easing, Img, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Easing, Img, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
 import {loadFont as loadCaveat} from '@remotion/google-fonts/Caveat';
 import meta from '../assetMeta.json';
+import {FPS} from '../timing';
 
 // Anton ships inside /public/fonts (no network needed). Caveat (hand-written labels) comes from Google Fonts.
 const antonHandle = delayRender('Loading Anton');
@@ -35,10 +36,9 @@ export const iv = (
   easing: (t: number) => number = ease,
 ) => interpolate(f, inp, out, {...clamp, easing});
 
-export const pop = (f: number, delay = 0, damping = 12, stiffness = 140) => {
-  const {fps} = useVideoConfig();
-  return spring({frame: f - delay, fps, config: {damping, stiffness, mass: 0.8}});
-};
+// NOTE: pop() is a plain function (NOT a hook) so it is safe to call inside .map() or conditionally.
+export const pop = (f: number, delay = 0, damping = 12, stiffness = 140) =>
+  spring({frame: f - delay, fps: FPS, config: {damping, stiffness, mass: 0.8}});
 
 const M = meta as Record<string, number[]>;
 export const dims = (id: string) => M[id];
